@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Quiz กดตอบ</title>
+<style>
+  body { font-family: Arial; max-width: 500px; margin: auto; }
+  button { margin-top: 15px; padding: 8px 16px; }
+</style>
+</head>
+<body>
+
+<h2 id="question"></h2>
+<div id="choices"></div>
+
+<button onclick="nextQuestion()">ถัดไป</button>
+
+<p id="result"></p>
+
+<script>
+const quiz = [
+  {
+    q: "1) เมืองหลวงของประเทศไทยคือ?",
+    c: ["เชียงใหม่", "กรุงเทพฯ", "ภูเก็ต"],
+    a: 1
+  },
+  {
+    q: "2) 2 + 2 = ?",
+    c: ["3", "4", "5"],
+    a: 1
+  },
+  {
+    q: "3) สีของท้องฟ้าคือ?",
+    c: ["เขียว", "ฟ้า", "แดง"],
+    a: 1
+  }
+];
+
+let index = 0;
+let score = 0;
+
+function showQuestion() {
+  document.getElementById("question").innerText = quiz[index].q;
+  const choiceDiv = document.getElementById("choices");
+  choiceDiv.innerHTML = "";
+
+  quiz[index].c.forEach((choice, i) => {
+    choiceDiv.innerHTML += `
+      <label>
+        <input type="radio" name="answer" value="${i}">
+        ${choice}
+      </label><br>
+    `;
+  });
+}
+
+function nextQuestion() {
+  const selected = document.querySelector('input[name="answer"]:checked');
+  if (!selected) {
+    alert("กรุณาเลือกคำตอบก่อน");
+    return;
+  }
+
+  if (parseInt(selected.value) === quiz[index].a) {
+    score++;
+  }
+
+  index++;
+
+  if (index < quiz.length) {
+    showQuestion();
+  } else {
+    document.body.innerHTML = `
+      <h2>จบแบบทดสอบ</h2>
+      <p>คุณได้ ${score} จาก ${quiz.length} คะแนน</p>
+    `;
+  }
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
